@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f8ff">
+<title>GAURAV TOOLS — Your Everyday Digital Toolkit</title>
+<meta name="description" content="A collection of simple, free online tools by GAURAV TOOLS.">
+<style>
+:root{
+ --ink:#243047;--muted:#738098;--line:#e5e9f3;--paper:#fff;--bg:#f7f8fc;
+ --blue:#5c8df6;--blue2:#eaf1ff;--pink:#f7a8c4;--pink2:#fff0f5;
+ --mint:#83d9c3;--mint2:#eafff8;--lilac:#b7a5f5;--lilac2:#f2efff;
+ --peach:#ffc49b;--peach2:#fff3e9;--yellow:#f5d77e;--yellow2:#fffbea;
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+ background:
+ radial-gradient(ellipse at 5% 5%,#e9f1ff 0,transparent 30%),
+ radial-gradient(ellipse at 95% 15%,#fff0f5 0,transparent 27%),
+ radial-gradient(ellipse at 55% 90%,#eafff8 0,transparent 30%),var(--bg);
+ min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.24;z-index:-1;
+ background-image:radial-gradient(#aebbd0 0.55px,transparent .55px);background-size:13px 13px}
+button{font:inherit}
+.wrap{width:min(1160px,calc(100% - 36px));margin:auto}
+header{padding:23px 0;border-bottom:1px solid #e7ebf3;background:#ffffffb8;backdrop-filter:blur(14px)}
+.nav{display:flex;align-items:center;gap:13px}
+.logo{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;color:#fff;font-weight:950;font-size:16px;letter-spacing:-1px;
+ background:linear-gradient(135deg,#6d9bff,#9d8bea 58%,#f2a7c5);box-shadow:0 9px 22px #809ce944}
+.brand{font-size:21px;font-weight:900;letter-spacing:1.1px}
+.tagline{font-size:10px;color:#8994a8;letter-spacing:2.2px;margin-top:3px;font-weight:750}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:8px;color:#7b879c;font-size:12px;font-weight:700}
+.status-dot{width:8px;height:8px;background:#59c9a5;border-radius:50%;display:inline-block}
+.hero{padding:54px 0 29px;text-align:center}
+.kicker{display:inline-flex;align-items:center;gap:8px;border:1px solid #dfe7ff;background:#ffffffc9;color:#6281c2;padding:8px 13px;border-radius:99px;font-size:11px;font-weight:850;letter-spacing:1.3px;text-transform:uppercase}
+.hero h1{font-size:clamp(34px,5.6vw,57px);letter-spacing:-2.2px;line-height:1.04;margin:18px 0 12px}
+.hero h1 span{background:linear-gradient(90deg,#648ef2,#ad8ce8,#ed9cba);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:620px;margin:0 auto;color:var(--muted);font-size:15px;line-height:1.7}
+.hero-pills{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:21px}
+.hero-pills span{font-size:11px;color:#77839a;background:#ffffffbd;border:1px solid #e7ebf3;padding:7px 11px;border-radius:99px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:26px 0 17px}
+.section-head h2{font-size:21px;margin:0;letter-spacing:-.5px}
+.section-head p{margin:5px 0 0;color:var(--muted);font-size:12px}
+.count{font-size:11px;color:#8591a6;background:#fff;border:1px solid var(--line);border-radius:99px;padding:7px 11px}
+.tools-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;padding-bottom:54px}
+.tool-card{position:relative;min-height:174px;text-align:left;border:1px solid #e8ebf3;border-radius:20px;padding:18px;background:#ffffffd9;box-shadow:0 7px 22px #344c7210;cursor:pointer;transition:transform .18s,box-shadow .18s,border-color .18s;overflow:hidden}
+.tool-card:after{content:"";position:absolute;width:110px;height:110px;border-radius:50%;right:-39px;top:-42px;background:var(--wash);opacity:.72}
+.tool-card:hover{transform:translateY(-4px);box-shadow:0 15px 32px #344c721b;border-color:#d5def0}
+.tool-icon{width:51px;height:51px;border-radius:16px;display:grid;place-items:center;background:var(--wash);color:var(--accent);font-size:25px;margin-bottom:15px;position:relative;z-index:1}
+.tool-card h3{margin:0 0 6px;font-size:14px;position:relative;z-index:1}
+.tool-card p{margin:0;color:#8590a4;font-size:11px;line-height:1.5;position:relative;z-index:1;max-width:210px}
+.card-arrow{position:absolute;right:16px;bottom:17px;color:#9ba6b8;font-size:17px}
+.soon{position:absolute;top:13px;right:13px;z-index:2;background:#f4f5f9;color:#8791a3;padding:5px 8px;border-radius:99px;font-size:9px;font-weight:850;letter-spacing:.5px}
+footer{border-top:1px solid #e8ebf3;padding:19px 0 26px;text-align:center;color:#98a2b3;font-size:11px}
+footer b{color:#697790}
+.modal-backdrop{position:fixed;inset:0;background:#27344e66;backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;padding:18px;z-index:20}
+.modal-backdrop.open{display:flex}
+.modal{width:min(760px,100%);max-height:min(90vh,900px);overflow:auto;background:#fff;border:1px solid #e6eaf2;border-radius:24px;box-shadow:0 25px 90px #1d2c4938;animation:pop .18s ease-out}
+@keyframes pop{from{transform:translateY(10px) scale(.985);opacity:.5}to{transform:none;opacity:1}}
+.modal-top{position:sticky;top:0;background:#ffffffed;backdrop-filter:blur(12px);z-index:2;display:flex;align-items:center;gap:13px;padding:17px 20px;border-bottom:1px solid #edf0f5}
+.modal-tool-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:14px;background:var(--wash,#eaf1ff);color:var(--accent,#5c8df6);font-size:22px}
+.modal-title{flex:1}.modal-title h2{font-size:17px;margin:0}.modal-title p{font-size:11px;color:#8994a8;margin:4px 0 0}
+.close{border:0;background:#f1f3f8;color:#68758b;border-radius:11px;width:37px;height:37px;font-size:22px;cursor:pointer}
+.close:hover{background:#ffeef2;color:#c15e7b}
+.modal-body{padding:21px}
+.drop{border:1.5px dashed #b9c9e8;background:#f8faff;border-radius:17px;padding:27px 16px;text-align:center;cursor:pointer;transition:.18s}
+.drop:hover,.drop.drag{border-color:#719cf0;background:#f0f5ff}
+.drop .big{font-size:30px;margin-bottom:7px}.drop strong{display:block;font-size:14px}.drop span{display:block;color:#8994a8;font-size:11px;margin-top:6px}
+.choose{display:inline-block;margin-top:14px;background:#638ff0;color:white;padding:9px 15px;border-radius:10px;font-size:12px;font-weight:800}
+input[type=file]{display:none}
+.file-list{display:grid;gap:7px;margin-top:13px}
+.file-row{display:flex;align-items:center;gap:9px;padding:9px 11px;background:#f8f9fc;border:1px solid #edf0f5;border-radius:10px;min-width:0}
+.pdf-mark{font-size:9px;font-weight:900;color:#d76b79;background:#ffedf0;border-radius:6px;padding:6px}
+.file-name{font-size:11px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.file-size{font-size:10px;color:#929db0}
+.remove{border:0;background:transparent;color:#98a2b2;font-size:18px;cursor:pointer}
+.settings{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:17px}
+.field{background:#fafbfe;border:1px solid #edf0f5;border-radius:12px;padding:12px}
+.field label{display:block;font-size:10px;color:#7e8ba1;font-weight:850;letter-spacing:.6px;margin-bottom:8px}
+select{width:100%;border:1px solid #e0e6f0;background:white;border-radius:9px;padding:9px;color:#34415a;font:inherit;font-size:12px}
+.range-line{display:flex;justify-content:space-between;font-size:11px;color:#7e8ba1;font-weight:800}.range-line b{color:#668ce0}
+input[type=range]{width:100%;accent-color:#6c95ed;margin-top:9px}
+.actions{display:flex;gap:9px;margin-top:17px}
+.primary,.secondary{border:0;border-radius:11px;padding:12px 15px;font-size:12px;font-weight:850;cursor:pointer}
+.primary{flex:1;background:linear-gradient(100deg,#638ff0,#9a8ce8);color:white;box-shadow:0 7px 16px #829be633}
+.primary:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.secondary{background:#f0f2f7;color:#69768c}
+.progress-wrap{display:none;margin-top:16px}
+.progress-meta{display:flex;justify-content:space-between;color:#8591a4;font-size:10px;margin-bottom:7px}
+.bar{height:8px;background:#edf0f6;border-radius:99px;overflow:hidden}.bar>div{height:100%;width:0;background:linear-gradient(90deg,#6e9bf1,#75d3ba);transition:width .2s}
+.status{font-size:11px;color:#8290a5;margin-top:8px;min-height:16px}
+.notice{margin-top:15px;padding:11px 13px;border-radius:11px;background:#edfbf6;border:1px solid #d3f2e7;color:#538d7b;font-size:10px;line-height:1.6}
+.notice.error{background:#fff1f2;border-color:#f6d3d8;color:#b75d6b}
+.coming{background:#fbfaff;border:1px solid #eee9ff;border-radius:15px;padding:22px;text-align:center;color:#7d789b}
+.coming .big{font-size:34px}.coming h3{margin:9px 0 5px;color:#4a5064}.coming p{font-size:12px;line-height:1.6;margin:0;color:#8991a6}
+@media(max-width:850px){.tools-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.tools-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tool-card{min-height:160px;padding:14px}.hero{padding-top:38px}.section-head{align-items:start}.settings{grid-template-columns:1fr}.modal{border-radius:18px}.modal-body{padding:15px}.file-size{display:none}}
+@media(max-width:370px){.tools-grid{grid-template-columns:1fr}.tool-card{min-height:135px}.tool-icon{margin-bottom:10px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <div class="logo">GT</div>
+  <div><div class="brand">GAURAV TOOLS</div><div class="tagline">SIMPLE · FAST · FREE</div></div>
+  <div class="nav-right"><span class="status-dot"></span> Free online tools</div>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="kicker">✦ Your everyday digital toolkit</div>
+    <h1>Small tools. <span>Big help.</span></h1>
+    <p>Useful, simple and free tools for your everyday digital work. Choose a tool below to get started — no account needed.</p>
+    <div class="hero-pills"><span>✧ Easy to use</span><span>◈ Browser based</span><span>♡ Free to use</span></div>
+  </section>
+
+  <div class="section-head">
+    <div><h2>Explore all tools</h2><p>Choose a tool to open its workspace.</p></div>
+    <div class="count">01 AVAILABLE · 07 COMING SOON</div>
+  </div>
+
+  <section class="tools-grid" id="toolsGrid">
+    <button class="tool-card" data-tool="pdf-jpeg" style="--wash:#ffedf0;--accent:#d86f83">
+      <span class="tool-icon">▧</span><h3>PDF to JPEG</h3><p>Convert PDF pages into clear JPEG images.</p><span class="card-arrow">↗</span>
+    </button>
+    <button class="tool-card" data-tool="jpg-pdf" style="--wash:#eaf2ff;--accent:#5c8df6">
+      <span class="soon">COMING SOON</span><span class="tool-icon">▣</span><h3>JPG to PDF</h3><p>Combine images into a single PDF document.</p><span class="card-arrow">↗</span>
+    </button>
+    <button class="tool-card" data-tool="pdf-merge" style="--wash:#f2efff;--accent:#9580dc">
+      <span class="soon">COMING SOON</span><span class="tool-icon">▤</span><h3>PDF Merger</h3><p>Join multiple PDF files into one document.</p><span class="card-arrow">↗</span>
+    </button>
+    <button class="tool-card" data-tool="pdf-compress" style="--wash:#e9fbf5;--accent:#55b99a">
+      <span class="soon">COMING SOON</span><span class="tool-icon">⇣</span><h3>PDF Compressor</h3><p>Reduce PDF file size for easier sharing.</p><span class="card-arrow">↗</span>
+    </button>
+    <button class="tool-card" data-tool="image-compress" style="--wash:#fff3e8;--accent:#d99555">
+      <span class="soon">COMING SOON</span><span class="tool-icon">▧</span><h3>Image Compressor</h3><p>Make image files smaller while keeping quality.</p><span class="card-arrow">↗</span>
+    </button>
+    <button class="tool-card" data-tool="image-resize" style="--wash:#fff8df;--accent:#bd9a3e">
+      <span class="soon">COMING SOON</span><span class="tool-icon">⤢</span><h3>Image Resizer</h3><p>Resize images to the dimensions you need.</p><span class="card-arrow">↗</span>
+    </button>
+    <button class="tool-card" data-tool="qr" style="--wash:#eaf9ff;--accent:#55a5c4">
+      <span class="soon">COMING SOON</span><span class="tool-icon">▦</span><h3>QR Code Generator</h3><p>Create a QR code from text or a web link.</p><span class="card-arrow">↗</span>
+    </button>
+    <button class="tool-card" data-tool="word-pdf" style="--wash:#fceeff;--accent:#b17acb">
+      <span class="soon">COMING SOON</span><span class="tool-icon">▣</span><h3>Word to PDF</h3><p>Convert Word documents into PDF format.</p><span class="card-arrow">↗</span>
+    </button>
+  </section>
+</main>
+<footer><div class="wrap">Made to make everyday work easier · <b>GAURAV TOOLS</b> · <span id="year"></span></div></footer>
+
+<div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+  <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalHeading">
+    <div class="modal-top">
+      <div class="modal-tool-icon" id="modalIcon">▧</div>
+      <div class="modal-title"><h2 id="modalHeading">PDF to JPEG Converter</h2><p id="modalSub">Convert every page of one or more PDFs into JPEG images.</p></div>
+      <button class="close" id="closeModal" aria-label="Close tool">×</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </section>
+</div>
+
+<script type="module">
+import * as pdfjsLib from 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs';
+import JSZip from 'https://cdn.jsdelivr.net/npm/jszip@3.10.1/+esm';
+pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';
+
+const $=id=>document.getElementById(id);
+const backdrop=$('modalBackdrop');
+const body=$('modalBody');
+let selectedFiles=[];
+const tools={
+ 'pdf-jpeg':{title:'PDF to JPEG Converter',sub:'Convert every page of one or more PDFs into JPEG images.',icon:'▧',wash:'#ffedf0',accent:'#d86f83',active:true},
+ 'jpg-pdf':{title:'JPG to PDF',sub:'Turn your images into a single PDF document.',icon:'▣'},
+ 'pdf-merge':{title:'PDF Merger',sub:'Combine multiple PDF files into one document.',icon:'▤'},
+ 'pdf-compress':{title:'PDF Compressor',sub:'Reduce PDF file size for easier sharing.',icon:'⇣'},
+ 'image-compress':{title:'Image Compressor',sub:'Reduce image file sizes while retaining quality.',icon:'▧'},
+ 'image-resize':{title:'Image Resizer',sub:'Resize images to your preferred dimensions.',icon:'⤢'},
+ 'qr':{title:'QR Code Generator',sub:'Create a QR code from text or a website link.',icon:'▦'},
+ 'word-pdf':{title:'Word to PDF',sub:'Convert Word documents into PDF format.',icon:'▣'}
+};
+$('year').textContent=new Date().getFullYear();
+
+function openModal(key){
+ const t=tools[key]; if(!t)return;
+ $('modalHeading').textContent=t.title;$('modalSub').textContent=t.sub;$('modalIcon').textContent=t.icon;
+ $('modalIcon').style.setProperty('--wash',t.wash||'#f2efff');$('modalIcon').style.setProperty('--accent',t.accent||'#9580dc');
+ selectedFiles=[];
+ if(t.active){renderPdfTool();}else{
+  body.innerHTML=`<div class="coming"><div class="big">${t.icon}</div><h3>${t.title}</h3><p>This tool is planned for a future GAURAV TOOLS update.<br>For now, you can close this window and use PDF to JPEG.</p></div>`;
+ }
+ backdrop.classList.add('open');backdrop.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+ $('closeModal').focus();
+}
+function closeModal(){backdrop.classList.remove('open');backdrop.setAttribute('aria-hidden','true');document.body.style.overflow='';selectedFiles=[];}
+$('closeModal').addEventListener('click',closeModal);
+backdrop.addEventListener('click',e=>{if(e.target===backdrop)closeModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&backdrop.classList.contains('open'))closeModal();});
+$('toolsGrid').addEventListener('click',e=>{const card=e.target.closest('[data-tool]');if(card)openModal(card.dataset.tool);});
+
+function renderPdfTool(){
+ body.innerHTML=`
+ <div class="drop" id="dropZone" tabindex="0" role="button" aria-label="Choose PDF files">
+  <div class="big">📄</div><strong>Drop PDF files here</strong><span>or select multiple files from your device</span><span class="choose">Choose PDF files</span>
+  <input id="fileInput" type="file" accept="application/pdf,.pdf" multiple>
+ </div>
+ <div class="file-list" id="fileList"></div>
+ <div class="settings">
+  <div class="field"><label for="dpi">IMAGE RESOLUTION</label><select id="dpi"><option value="100">100 DPI — smaller files</option><option value="150">150 DPI — standard</option><option value="200" selected>200 DPI — recommended</option><option value="300">300 DPI — high detail</option></select></div>
+  <div class="field"><div class="range-line"><label for="quality" style="margin:0">JPEG QUALITY</label><b id="qualityValue">90%</b></div><input id="quality" type="range" min="50" max="100" value="90"></div>
+ </div>
+ <div class="actions"><button class="primary" id="convertBtn" disabled>Convert & Download ZIP</button><button class="secondary" id="clearBtn" type="button">Clear</button></div>
+ <div class="progress-wrap" id="progressWrap"><div class="progress-meta"><span id="progressText">Preparing…</span><span id="progressPct">0%</span></div><div class="bar"><div id="progressBar"></div></div><div class="status" id="status"></div></div>
+ <div class="notice" id="notice">🔒 <b>Privacy:</b> Your PDFs are processed in your browser. They are not uploaded to GAURAV TOOLS or stored on a server. Keep this window open until the ZIP download finishes.</div>`;
+ const fileInput=$('fileInput'),drop=$('dropZone'),list=$('fileList'),convert=$('convertBtn');
+ $('quality').addEventListener('input',()=>$('qualityValue').textContent=$('quality').value+'%');
+ function formatBytes(n){return n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(1)+' MB';}
+ function addFiles(incoming){
+  const valid=[...incoming].filter(f=>f.type==='application/pdf'||f.name.toLowerCase().endsWith('.pdf'));
+  const seen=new Set(selectedFiles.map(f=>`${f.name}-${f.size}-${f.lastModified}`));
+  valid.forEach(f=>{const k=`${f.name}-${f.size}-${f.lastModified}`;if(!seen.has(k)){selectedFiles.push(f);seen.add(k);}});
+  renderFiles();
+  if(incoming.length!==valid.length)setError('Only PDF files are supported. Other files were skipped.');
+ }
+ function renderFiles(){
+  list.innerHTML='';
+  selectedFiles.forEach((f,i)=>{
+   const row=document.createElement('div');row.className='file-row';
+   const mark=document.createElement('span');mark.className='pdf-mark';mark.textContent='PDF';
+   const name=document.createElement('span');name.className='file-name';name.textContent=f.name;name.title=f.name;
+   const size=document.createElement('span');size.className='file-size';size.textContent=formatBytes(f.size);
+   const rm=document.createElement('button');rm.className='remove';rm.type='button';rm.textContent='×';rm.setAttribute('aria-label','Remove '+f.name);
+   rm.addEventListener('click',()=>{selectedFiles.splice(i,1);renderFiles();});
+   row.append(mark,name,size,rm);list.append(row);
+  });
+  convert.disabled=!selectedFiles.length;
+ }
+ function setError(msg){$('notice').className='notice error';$('notice').textContent='⚠ '+msg;}
+ function setProgress(done,total,msg){const pct=total?Math.round(done/total*100):0;$('progressWrap').style.display='block';$('progressText').textContent=msg;$('progressPct').textContent=pct+'%';$('progressBar').style.width=pct+'%';}
+ function toBlob(canvas,q){return new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('Could not create JPEG image.')),'image/jpeg',q));}
+ function safeName(n){return n.replace(/[<>:"/\\|?*\x00-\x1F]/g,'_').replace(/[. ]+$/,'').trim()||'PDF';}
+ drop.addEventListener('click',()=>fileInput.click());
+ drop.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fileInput.click();}});
+ fileInput.addEventListener('change',e=>{addFiles(e.target.files);fileInput.value='';});
+ ['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('drag');}));
+ ['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('drag');}));
+ drop.addEventListener('drop',e=>addFiles(e.dataTransfer.files));
+ $('clearBtn').addEventListener('click',()=>{selectedFiles=[];renderFiles();$('progressWrap').style.display='none';$('notice').className='notice';$('notice').innerHTML='🔒 <b>Privacy:</b> Your PDFs are processed in your browser. They are not uploaded to GAURAV TOOLS or stored on a server.';});
+ convert.addEventListener('click',async()=>{
+  if(!selectedFiles.length)return;
+  convert.disabled=true;$('clearBtn').disabled=true;fileInput.disabled=true;
+  const zip=new JSZip(),dpi=Number($('dpi').value),quality=Number($('quality').value)/100;
+  let done=0,total=0;
+  try{
+   for(const file of selectedFiles){
+    $('progressWrap').style.display='block';$('progressText').textContent='Reading '+file.name+'…';
+    const pdf=await pdfjsLib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;
+    total+=pdf.numPages;const folderName=safeName(file.name.replace(/\\.pdf$/i,''));const folder=zip.folder(folderName);
+    for(let n=1;n<=pdf.numPages;n++){
+     $('progressText').textContent=`Converting ${file.name} — page ${n} of ${pdf.numPages}`;
+     const page=await pdf.getPage(n),vp=page.getViewport({scale:dpi/72});
+     if(vp.width>12000||vp.height>12000||vp.width*vp.height>65000000)throw new Error(`${file.name}, page ${n} is too large at ${dpi} DPI. Try lower DPI.`);
+     const canvas=document.createElement('canvas');canvas.width=Math.ceil(vp.width);canvas.height=Math.ceil(vp.height);
+     const ctx=canvas.getContext('2d',{alpha:false});ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
+     await page.render({canvasContext:ctx,viewport:vp}).promise;
+     const blob=await toBlob(canvas,quality);folder.file(`${folderName}-${String(n).padStart(3,'0')}.jpg`,blob);
+     canvas.width=0;canvas.height=0;page.cleanup();done++;setProgress(done,total,`Converted ${done} page(s)…`);
+    }
+    await pdf.destroy();
+   }
+   $('progressText').textContent='Creating ZIP file…';
+   const blob=await zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:3}});
+   const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='GAURAV_TOOLS_PDF_TO_JPEG.zip';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+   $('progressText').textContent='Completed — ZIP download started.';$('progressPct').textContent='100%';$('progressBar').style.width='100%';$('status').textContent=`${selectedFiles.length} PDF file(s), ${done} page(s) converted successfully.`;
+  }catch(err){console.error(err);setError(err?.message||'Conversion failed. Try fewer PDFs or a lower DPI.');$('progressText').textContent='Conversion stopped.';$('status').textContent='Please review the error above.';}
+  finally{convert.disabled=!selectedFiles.length;$('clearBtn').disabled=false;fileInput.disabled=false;}
+ });
+}
+</script>
+</body>
+</html>
